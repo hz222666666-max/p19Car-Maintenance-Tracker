@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "720924416388",
+    "project_id": "car-maintenance-hb",
+    "storage_bucket": "car-maintenance-hb.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:720924416388:android:8f77a1aa7f0e9a8033a5d1",
+        "android_client_info": {
+          "package_name": "com.example.flutter_lab1"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAY5ybrzj6tE9aANiYPlZZlnlFRghfCurU"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
