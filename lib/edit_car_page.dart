@@ -16,7 +16,7 @@ class EditCarPage extends StatefulWidget {
 }
 
 class _EditCarPageState extends State<EditCarPage> {
-  //late : fill it later in initState
+  //late  locate(kana )for n,m,y
   late TextEditingController nameController;
   late TextEditingController modelController;
   late TextEditingController yearController;
@@ -29,7 +29,7 @@ class _EditCarPageState extends State<EditCarPage> {
   void initState() {
     //must call parent first
     super.initState();
-    //put old name inside field
+    //put old name inside 
     nameController = TextEditingController(text: (widget.car['name'] ?? '').toString());
     //put old model inside field
     modelController = TextEditingController(text: (widget.car['model'] ?? '').toString());
