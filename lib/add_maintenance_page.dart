@@ -5,7 +5,7 @@ import 'package:firebase_auth/firebase_auth.dart';
 import 'add_service_page.dart';
 // Maintenance Records screen: the saved records of one car, newest first,
 // with the total expenses. The Add Service button opens the form.
-//turn cost text into number , null if not clear
+//turn cost text into number , null if not clear.
 double? parseCost(dynamic value) {
   //take cost as text without spaces
   var s = (value ?? '').toString().trim();
