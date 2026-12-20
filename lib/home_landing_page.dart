@@ -6,6 +6,8 @@ import 'home_page.dart';
 import 'profile_page.dart';
 //reminders page
 import 'reminders_page.dart';
+//api service for the dollar rate
+import 'currency_service.dart';
 
 //landing screen after login : cars , reminders , profile
 class HomeLandingPage extends StatelessWidget {
@@ -77,6 +79,10 @@ class HomeLandingPage extends StatelessWidget {
             ),
             //space 16 pixel
             SizedBox(height: 16),
+            //card with live dollar price from the api
+            CurrencyCard(),
+            //space 16 pixel
+            SizedBox(height: 16),
             //card with the 3 menu rows
             Card(
               //rows under each other
@@ -100,6 +106,61 @@ class HomeLandingPage extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+//card shows the live dollar price from the api
+class CurrencyCard extends StatefulWidget {
+  //constructor
+  const CurrencyCard({super.key});
+  //create state
+  @override
+  State<CurrencyCard> createState() => _CurrencyCardState();
+}
+
+//state : rate and error
+class _CurrencyCardState extends State<CurrencyCard> {
+  //rate from api
+  double? rate;
+  //error text if the api failed
+  String? error;
+
+  //run once when card opens
+  @override
+  void initState() {
+    super.initState();
+    load();
+  }
+
+  //call api and update screen
+  Future<void> load() async {
+    try {
+      final r = await CurrencyService.getUsdToEgp();
+      if (!mounted) return;
+      setState(() {
+        rate = r;
+        error = null;
+      });
+    } catch (e) {
+      if (!mounted) return;
+      setState(() => error = 'No internet');
+    }
+  }
+
+  //function draw card
+  @override
+  Widget build(BuildContext context) {
+    return Card(
+      child: ListTile(
+        leading: Icon(Icons.attach_money),
+        title: Text('Dollar price today'),
+        //loading or error or rate
+        subtitle: Text(error ??
+            (rate == null ? 'Loading...' : '1 USD = ${rate!.toStringAsFixed(2)} EGP')),
+        //button ask api again
+        trailing: IconButton(icon: Icon(Icons.refresh), onPressed: load),
       ),
     );
   }
