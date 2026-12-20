@@ -77,8 +77,9 @@ class AddMaintenancePage extends StatelessWidget {
   //constructor take id and name,require must send
   AddMaintenancePage({required this.carId, required this.carName});
 
-  //one row : type , date , cost , km
+  //one row : type , date , cost , km 
   Widget recordTile(Map<String, dynamic> m) {
+    //row finishing in flutter
     return ListTile(
       //build icon
       leading: Icon(Icons.build),
