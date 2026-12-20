@@ -44,6 +44,7 @@ class _AddCarPageState extends State<AddCarPage> {
         padding: const EdgeInsets.all(20),
         // mk element t7t ba3d in column
         child: Column(
+         //element inside column
           children: [
             //here write name of car
             TextField(
