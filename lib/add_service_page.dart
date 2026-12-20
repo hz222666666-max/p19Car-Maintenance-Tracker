@@ -30,14 +30,14 @@ class _AddServicePageState extends State<AddServicePage> {
 
   //repeat dispose
   @override
-  //run one time when screen close
+  //call one time when screen close
   void dispose() {
-    //free the 4 controllers
+    //nfdei the 4 controllers 1,1,1,1
     typeController.dispose();
     dateController.dispose();
     costController.dispose();
     kmController.dispose();
-    //must call parent last
+    //must call parent last to clean
     super.dispose();
   }
 
@@ -70,7 +70,7 @@ class _AddServicePageState extends State<AddServicePage> {
         'cost': costController.text.trim(),
         //kilometers without spaces
         'km': kmController.text.trim(),
-        //time from server not from phone
+        //time from server not from phone for range
         'createdAt': FieldValue.serverTimestamp(),
       });
       //if screen close go out
@@ -79,13 +79,13 @@ class _AddServicePageState extends State<AddServicePage> {
       setState(() => loading = false);
       //go back to last screen
       Navigator.pop(context);
-      //if cause error catch in e
+      //if cause error catch in  var e
     } catch (e) {
       //if screen close go out
       if (!mounted) return;
       //button work again
       setState(() => loading = false);
-      //show small bar with error
+      //show small bar with error wither error text
       ScaffoldMessenger.of(context).showSnackBar(
         SnackBar(content: Text('Error: ' + e.toString())),
       );
@@ -104,13 +104,13 @@ class _AddServicePageState extends State<AddServicePage> {
       body: Padding(
         //16 pixel in every side
         padding: EdgeInsets.all(16),
-        //scrollable list
+        //scrollable list when opp
         child: ListView(
           //list of items
           children: [
             //field maintenance type
             TextField(
-              //bind to type controller
+              //bind  with to type controller
               controller: typeController,
               //word inside field
               decoration:
