@@ -74,7 +74,7 @@ class AddMaintenancePage extends StatelessWidget {
   final String carId;
   //name of the car , show at top
   final String carName;
-  //constructor take id and name
+  //constructor take id and name,require must send
   AddMaintenancePage({required this.carId, required this.carName});
 
   //one row : type , date , cost , km
