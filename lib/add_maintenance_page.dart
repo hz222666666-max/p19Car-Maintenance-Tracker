@@ -83,7 +83,7 @@ class AddMaintenancePage extends StatelessWidget {
     return ListTile(
       //build icon
       leading: Icon(Icons.build),
-      //type of maintenance
+      //type of maintenance , if not here show empty text
       title: Text((m['type'] ?? '').toString()),
       //date - cost - km under it
       subtitle: Text(
