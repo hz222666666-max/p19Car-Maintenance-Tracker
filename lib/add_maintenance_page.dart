@@ -107,13 +107,15 @@ class AddMaintenancePage extends StatelessWidget {
     }
     //listen to records of this car
     return StreamBuilder<QuerySnapshot>(
-      //stream : records of this user and this car
+      //stream : records of this user and this car only
       stream: FirebaseFirestore.instance
           .collection('maintenance')
+      //2 condition
           .where('owner', isEqualTo: email)
           .where('carId', isEqualTo: carId)
-          .snapshots(),
-      //rebuild every change
+        //recive update when data change
+        .snapshots(),
+      //rebuild take con,sn :last condition for data
       builder: (context, snap) {
         //if error show it
         if (snap.hasError) {
@@ -132,7 +134,7 @@ class AddMaintenancePage extends StatelessWidget {
         final docs = snap.data!.docs
             .map((d) => d.data() as Map<String, dynamic>)
             .toList();
-        //sort newest first by createdAt
+        //sort newest first by createdAt, it el 2 date
         docs.sort((a, b) {
           final ta = a['createdAt'];
           final tb = b['createdAt'];
@@ -145,11 +147,12 @@ class AddMaintenancePage extends StatelessWidget {
         var total = 0.0;
         //count of costs we can not read
         var unclear = 0;
-        //add every cost
+        //add every cost ,take cost as text remove spaces
         for (final m in docs) {
           final raw = (m['cost'] ?? '').toString().trim();
           //empty cost skip
           if (raw.isEmpty) continue;
+          //change cost w function parscost
           final parsed = parseCost(raw);
           //not a number : count it
           if (parsed == null) {
